@@ -1,61 +1,69 @@
-<h1 align="center">Hi, I'm Andrei 👋 · Hallo, ich bin Andrei</h1>
+<h1 align="center">Andrei Sili</h1>
 
 <p align="center">
-  <b>🐍 Junior Python Backend Developer</b><br>
-  <i>Building REST APIs, real-time services, and backend tooling.</i><br>
-  <i>Ich entwickle REST-APIs, Echtzeit-Backends und Tools mit Python.</i>
+  <b>Backend Developer · Python</b><br>
+  Building REST APIs, real-time services, and backend tooling.
 </p>
 
 <p align="center">
-  📍 Germany · 🌍 <b>Open to Junior Backend roles — Germany or worldwide</b><br>
-  🟢 <b>Offen für Junior Backend Positionen</b> — Deutschland oder weltweit
+  <a href="mailto:andrei.sili1985@gmail.com">Email</a> ·
+  <a href="https://linkedin.com/in/andrei-sili-714808412">LinkedIn</a> ·
+  <a href="https://github.com/andrei-sili">GitHub</a>
+</p>
+
+<p align="center">
+  📍 Germany · open to junior backend roles — Germany or remote<br>
+  <sub><i>Offen für Junior-Backend-Positionen — Deutschland oder remote.</i></sub>
 </p>
 
 ---
 
-## 🛠️ Tech Stack
+## About
 
-**Backend:** Python · Django · Django REST Framework · FastAPI · Django Channels (WebSockets)
-**Frontend:** TypeScript · Next.js · React
-**Data:** PostgreSQL · Redis · SQLite
-**Tools:** Git · Docker · pytest · Linux · REST APIs
+Backend developer focused on **Python** and clean, well-tested APIs. I work mostly
+with Django / Django REST Framework and FastAPI, and I enjoy building real-time
+features, integrations, and the tooling around a service — not just the endpoints.
 
----
+I learn best by shipping: the projects below are real, end-to-end builds.
 
-## 🚀 Featured Projects
+## Tech Stack
 
-### 🔐 Custor — *my own product · mein eigenes Produkt*
-Automated **WordPress compliance & website security** platform.
-Automatisierte Plattform für **WordPress-Compliance & Website-Sicherheit**.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/Django_REST-A30000?style=flat&logo=django&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 
-- `custor-api` — Python backend *(private)*
-- `custor-frontend` — Next.js 16 monitoring dashboard *(private)*
-- `custor-wp-agent` — PHP WordPress plugin for scanning, backups, telemetry *(private)*
+## Projects
 
-### 📋 [project-manager-api](https://github.com/andrei-sili/project-manager-api)
-Full-stack team collaboration platform — Kanban board, **real-time updates via WebSockets**, time tracking, team roles.
-Team-Kollaborations-Plattform mit Kanban, Echtzeit-Updates und Zeiterfassung.
-**Stack:** Django · DRF · Channels · Next.js · pytest
+**[Custor](https://github.com/andrei-sili/custor-case-study)** — *my own product*<br>
+Automated WordPress compliance, security, and continuity platform. Python backend,
+Next.js dashboard, and a PHP WordPress agent for scanning, backups, and telemetry.
+The core repos are private; a public case study documents the architecture.
+<br><sub>Python · FastAPI · Next.js · PHP · PostgreSQL · Redis</sub>
 
-### 🎓 [lms-api](https://github.com/andrei-sili/lms-api)
-Learning Management System REST API — courses, lessons, quizzes, subscriptions.
-REST-API für ein Lernmanagementsystem.
-**Stack:** Django · DRF
+**[project-manager-api](https://github.com/andrei-sili/project-manager-api)**<br>
+Full-stack team collaboration platform — Kanban board, real-time updates over
+WebSockets, time tracking, and team roles.
+<br><sub>Django · DRF · Channels · Next.js · pytest</sub>
 
-### 🕹️ [snake-console-java](https://github.com/andrei-sili/snake-console-java)
-Console-based Snake-style game in pure Java — OOP exercise.
+**[lms-api](https://github.com/andrei-sili/lms-api)**<br>
+Learning Management System REST API — courses, lessons, quizzes, and subscriptions.
+<br><sub>Django · DRF · PostgreSQL</sub>
 
----
-
-## 📫 Reach me · Kontakt
-
-- 📧 **Email:** andrei.sili1985@gmail.com
-- 💼 **LinkedIn:** [linkedin.com/in/andrei-sili-714808412](https://linkedin.com/in/andrei-sili-714808412)
-- 🐙 **GitHub:** [@andrei-sili](https://github.com/andrei-sili)
+**[snake-console-java](https://github.com/andrei-sili/snake-console-java)**<br>
+Console Snake game in pure Java — an OOP fundamentals exercise.
+<br><sub>Java</sub>
 
 ---
 
 <p align="center">
-  <i>Currently looking for <b>Junior Python Backend</b> roles — Germany 🇩🇪 or worldwide 🌍.</i><br>
-  <i>Aktuell auf der Suche nach <b>Junior Python Backend</b> Stellen — Deutschland oder weltweit.</i>
+  <sub>Currently looking for <b>junior Python backend</b> roles — Germany or remote.</sub>
 </p>
