@@ -50,7 +50,7 @@ Console-based Snake-style game in pure Java — OOP exercise.
 ## 📫 Reach me · Kontakt
 
 - 📧 **Email:** andrei.sili1985@gmail.com
-- 💼 **LinkedIn:** linkedin.com/in/andrei-sili-714808412
+- 💼 **LinkedIn:** [linkedin.com/in/andrei-sili-714808412](https://linkedin.com/in/andrei-sili-714808412)
 - 🐙 **GitHub:** [@andrei-sili](https://github.com/andrei-sili)
 
 ---
