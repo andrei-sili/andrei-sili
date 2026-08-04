@@ -23,7 +23,7 @@
 ## Über mich
 
 Backend-Entwickler mit Fokus auf sauberen, gut getesteten APIs in **Python** und **Java**. Im Juli
-2026 habe ich meine Umschulung zum **Fachinformatiker für Anwendungsentwicklung (IHK)**
+2026 habe ich meine Ausbildung zum **Fachinformatiker für Anwendungsentwicklung (IHK)**
 abgeschlossen — mit Praxiserfahrung aus zwei Backend-Praktika: Grand Digital (Django REST) und
 Bonn Consulting (FastAPI, PostgreSQL/PostGIS, Docker), wo ich auch mein IHK-Abschlussprojekt —
 eine Feiertags-REST-API mit mehrschichtiger Architektur — eigenständig umgesetzt habe.

@@ -24,7 +24,7 @@
 ## About
 
 Backend developer focused on clean, well-tested APIs in **Python** and **Java**. In July 2026 I
-completed my retraining as an **IT Specialist for Application Development** (Fachinformatiker für
+completed my vocational training (Ausbildung) as an **IT Specialist for Application Development** (Fachinformatiker für
 Anwendungsentwicklung, IHK), backed by two backend internships — Grand Digital (Django REST) and
 Bonn Consulting (FastAPI, PostgreSQL/PostGIS, Docker), where I also built my IHK final project, a
 public-holiday REST API with a layered architecture.
