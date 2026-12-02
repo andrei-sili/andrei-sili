@@ -88,9 +88,10 @@ def icon(slug, x, y, size):
             f'<path d="{data["path"]}" fill="{color}"/></g>')
 
 
-def defs():
+def defs(grid_x=0):
+    """Shared defs; grid_x shifts the grid so slices placed side by side line up."""
     return ('<defs>'
-            f'<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">'
+            f'<pattern id="grid" x="{grid_x}" width="24" height="24" patternUnits="userSpaceOnUse">'
             f'<path d="M24 0H0V24" fill="none" stroke="{C["grid"]}" stroke-width="1"/></pattern>'
             '<filter id="glow" x="-20%" y="-40%" width="140%" height="180%">'
             '<feGaussianBlur stdDeviation="2.4" result="b"/>'
@@ -521,33 +522,55 @@ PROJECT_META = {
 }
 
 
-def projects_panel(tx):
-    """All project cards inside one panel, two per row."""
-    gap, top, ch = 16, 72, 166
-    cw = (W - 56 - gap) / 2
-    keys = list(PROJECT_META)
-    rows = (len(keys) + 1) // 2
-    h = top + rows * ch + (rows - 1) * gap + 26
-    p = [header("projects", 2, None)]
-    for n, key in enumerate(keys):
-        name, tag, lines = tx["projects"][key]
-        track, icons = PROJECT_META[key]
-        color = C[track]
-        x, y = 28 + (n % 2) * (cw + gap), top + (n // 2) * (ch + gap)
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" fill="{C["bar"]}" stroke="{C["line"]}"/>')
-        p.append(f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="3" fill="{color}"/>')
-        p.append(t(x + 18, y + 30, "~/projects/", 11, C["dim"]))
-        p.append(t(x + 18, y + 52, name, 15.5, C["text"], 700))
-        p.append(t(x + cw - 18, y + 30, f"[{tag}]", 11, color, 700, anchor="end"))
-        for j, line in enumerate(lines):
-            p.append(t(x + 18, y + 78 + j * 18, line, 11.5, C["dim"]))
-        for i, slug in enumerate(icons):
-            cx = x + 18 + i * 40
-            p.append(f'<rect x="{cx:.1f}" y="{y + ch - 50}" width="32" height="32" fill="{C["screen"]}" stroke="{C["line"]}"/>')
-            p.append(icon(slug, cx + 7, y + ch - 43, 18))
-    title = "Projects: " + "; ".join(f"{tx['projects'][k][0]} ({tx['projects'][k][1]}): {' '.join(tx['projects'][k][2])}"
-                                       for k in keys)
-    return doc(h, "".join(p), title)
+# The projects panel is cut into slices (top, one image per card, bottom) so that every
+# card can be its own link in the README while the slices still read as one framed panel.
+# Heights are multiples of the 24 px grid, so the background pattern continues across slices.
+PROJ_TOP, PROJ_CARD_H, PROJ_GAP, PROJ_BOTTOM = 72, 152, 16, 12
+HALF = W // 2
+
+
+def slice_doc(w, h, body, title, grid_x=0):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'font-family="{MONO}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title>'
+            f'{defs(grid_x)}<rect width="{w}" height="{h}" fill="{C["screen"]}"/>'
+            f'<rect width="{w}" height="{h}" fill="url(#grid)"/>{body}</svg>\n')
+
+
+def projects_top():
+    h = PROJ_TOP
+    frame = (f'<path d="M0.5 {h}V0.5H{W - 0.5}V{h}" fill="none" stroke="{C["frame"]}"/>')
+    return slice_doc(W, h, frame + header("projects", 2, None), "Projects")
+
+
+def projects_bottom():
+    h = PROJ_BOTTOM
+    frame = f'<path d="M0.5 0V{h - 0.5}H{W - 0.5}V0" fill="none" stroke="{C["frame"]}"/>'
+    return slice_doc(W, h, frame, "")
+
+
+def project_card(key, n, tx):
+    """One card plus its share of the panel: the left or right frame edge and the gap below."""
+    name, tag, lines = tx["projects"][key]
+    track, icons = PROJECT_META[key]
+    color = C[track]
+    cw, ch = (W - 56 - PROJ_GAP) / 2, PROJ_CARD_H
+    h = ch + PROJ_GAP
+    right = n % 2 == 1
+    x = 28 + cw + PROJ_GAP - HALF if right else 28
+    edge = HALF - 0.5 if right else 0.5
+    p = [f'<line x1="{edge}" y1="0" x2="{edge}" y2="{h}" stroke="{C["frame"]}"/>',
+         f'<rect x="{x:.1f}" y="0.5" width="{cw:.1f}" height="{ch - 1}" fill="{C["bar"]}" stroke="{C["line"]}"/>',
+         f'<rect x="{x:.1f}" y="0.5" width="{cw:.1f}" height="3" fill="{color}"/>',
+         t(x + 18, 28, "~/projects/", 11, C["dim"]),
+         t(x + 18, 50, name, 15.5, C["text"], 700),
+         t(x + cw - 18, 28, f"[{tag}]", 11, color, 700, anchor="end")]
+    for j, line in enumerate(lines):
+        p.append(t(x + 18, 74 + j * 18, line, 11.5, C["dim"]))
+    for i, slug in enumerate(icons):
+        cx = x + 18 + i * 40
+        p.append(f'<rect x="{cx:.1f}" y="{ch - 46}" width="32" height="32" fill="{C["screen"]}" stroke="{C["line"]}"/>')
+        p.append(icon(slug, cx + 7, ch - 39, 18))
+    return slice_doc(HALF, h, "".join(p), f"{name} ({tag}): {' '.join(lines)}", grid_x=(-HALF) % 24 if right else 0)
 
 
 def ai_panel(tx):
@@ -670,12 +693,15 @@ def main():
             outputs = {
                 "hero": hero(tx),
                 "stack": stack_panel(tx),
-                "projects": projects_panel(tx),
+                "projects-top": projects_top(),
+                "projects-bottom": projects_bottom(),
                 "ai": ai_panel(tx),
                 "certs": certs_panel(tx),
                 "stats": stats_panel(tx, lang),
                 "contribution": contribution_panel(tx, lang),
             }
+            for n, key in enumerate(PROJECT_META):
+                outputs[f"project-{key}"] = project_card(key, n, tx)
             for kind, (label, sub) in tx["links"].items():
                 outputs[f"link-{kind}"] = link_button(kind, label, sub)
             for name, svg in outputs.items():
