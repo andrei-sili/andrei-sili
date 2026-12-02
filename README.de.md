@@ -1,6 +1,6 @@
 <p align="right"><a href="./README.md">🇬🇧 English</a> · 🇩🇪 Deutsch</p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-de-dark.svg"><img src="assets/hero-de-light.svg" width="100%" alt="Andrei Sili. Backend-Entwickler für API-Integration, IHK 07/2026; SAP Backend Developer – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; SAP Implementation Consultant für End-to-End Business Processes, Zertifizierung C_IEE2E 02/2027. Offen für neue Stellen ab 03/2027."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-de-dark.svg"><img src="assets/hero-de-light.svg" width="100%" alt="Andrei Sili. Backend-Entwickler für API-Integration, IHK 07/2026; SAP-Backend-Entwickler – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; SAP-Implementierungsberater für End-to-End-Geschäftsprozesse, Zertifizierung C_IEE2E 02/2027. Offen für neue Stellen ab 03/2027."></picture>
 
 <p align="center">
 <a href="mailto:andrei.sili1985@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-de-dark.svg"><img src="assets/link-email-de-light.svg" width="32%" alt="E-Mail: andrei.sili1985@gmail.com"></picture></a>

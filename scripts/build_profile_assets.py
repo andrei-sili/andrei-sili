@@ -251,14 +251,14 @@ TEXT = {
         "status_right": "OFFEN FÜR NEUE STELLEN · AB 03/2027",
         "hero_lines": [
             [(">> ", "sap"), ("Backend-Entwickler · API-Integration", "text")],
-            [(">> ", "sap"), ("SAP Backend Developer – ABAP Cloud · RAP, CDS", "text")],
-            [(">> ", "sap"), ("SAP Implementation Consultant – End-to-End Business Processes", "text")],
+            [(">> ", "sap"), ("SAP-Backend-Entwickler – ABAP Cloud · RAP, CDS", "text")],
+            [(">> ", "sap"), ("SAP-Implementierungsberater – End-to-End-Geschäftsprozesse", "text")],
         ],
         "hero_codes": ["IHK ✓ 07/2026", "C_ABAPD · 02/2027", "C_IEE2E · 02/2027"],
         "hero_title": "Andrei Sili. Backend-Entwickler für API-Integration, IHK 07/2026; "
-                      "SAP Backend Developer – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; SAP Implementation "
-                      "Consultant für End-to-End Business Processes, Zertifizierung C_IEE2E 02/2027. Offen für neue "
-                      "Stellen ab 03/2027.",
+                      "SAP-Backend-Entwickler – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; "
+                      "SAP-Implementierungsberater für End-to-End-Geschäftsprozesse, Zertifizierung C_IEE2E "
+                      "02/2027. Offen für neue Stellen ab 03/2027.",
         "links": {"email": ("E-Mail", "andrei.sili1985@gmail.com"), "linkedin": ("LinkedIn", "in/andrei-sili"),
                   "website": ("Website", "andreisili.com")},
         "stats": {
@@ -671,8 +671,8 @@ def ai_panel(tx):
 
 def certs_panel(tx):
     rows = tx["certs"]
-    p = [header("certs", 4, "cat ~/certs.txt")]
-    y = 112
+    p = [header("certs", 4, None)]
+    y = 84
     for passed, issuer, code, title, status in rows:
         box = "[✓]" if passed else "[ ]"
         p.append(t(28, y, box, 12.5, C["ok"] if passed else C["dim"], 700))
