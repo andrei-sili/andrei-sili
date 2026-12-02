@@ -175,11 +175,11 @@ TEXT = {
         "status_right": "OPEN TO WORK · FROM 03/2027",
         "hero_lines": [
             [(">> ", "sap"), ("Backend Developer · API integration", "text")],
-            [(">> ", "sap"), ("SAP Back-End Developer – ABAP Cloud · RAP, CDS", "text")],
+            [(">> ", "sap"), ("SAP Backend Developer – ABAP Cloud · RAP, CDS", "text")],
             [(">> ", "sap"), ("SAP Implementation Consultant – End-to-End Business Processes", "text")],
         ],
         "hero_codes": ["IHK ✓ 07/2026", "C_ABAPD · 02/2027", "C_IEE2E · 02/2027"],
-        "hero_title": "Andrei Sili. Backend Developer for API integration, IHK 07/2026; SAP Back-End "
+        "hero_title": "Andrei Sili. Backend Developer for API integration, IHK 07/2026; SAP Backend "
                       "Developer – ABAP Cloud (RAP, CDS), certification C_ABAPD 02/2027; SAP Implementation Consultant for "
                       "End-to-End Business Processes, certification C_IEE2E 02/2027. Open to work from 03/2027.",
         "links": {"email": ("Email", "andrei.sili1985@gmail.com"), "linkedin": ("LinkedIn", "in/andrei-sili"),
@@ -192,10 +192,16 @@ TEXT = {
             "langs": "top languages, public repos",
             "other": "Other",
             "sync": "last sync",
+            "title": "GitHub stats: {total} contributions in the last 365 days, {active} active days, current "
+                     "streak {streak} days, busiest day {busiest}; top language {top}.",
         },
+        "stack_title": "Tech stack",
+        "projects_title": "Projects",
         "ring": {"center": "contributions in 365 days", "active": "active days", "busiest": "busiest day",
-                 "note": "one bar per day", "months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()},
-        "stack_desc": {"backend": "python + java", "sap": "in training, 02/2027", "frontend": "typescript",
+                 "note": "one bar per day",
+                 "title": "Contributions: the last 365 days as a ring, one bar per day; {total} contributions, "
+                          "{active} active days, busiest day {date} with {count}.", "months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()},
+        "stack_desc": {"backend": "python + java", "sap": "in training, 02/2027", "frontend": "react + next.js",
                        "devops": "ship + test", "ai": "agentic coding"},
         "stack_extra": {"sap": ["RAP", "CDS", "OData V4", "SAP BTP", "S/4HANA", "ABAP Unit"],
                         "frontend": ["NiceGUI"],
@@ -228,7 +234,7 @@ TEXT = {
                     "LLMs in products such as jobdeck.",
         "certs": [
             (True, "IHK", "", "IT Specialist for Application Development", "passed 07/2026"),
-            (False, "SAP", "C_ABAPD", "Back-End Developer – ABAP Cloud", "exam 02/2027"),
+            (False, "SAP", "C_ABAPD", "Backend Developer – ABAP Cloud", "exam 02/2027"),
             (False, "SAP", "C_IEE2E", "Implementation Consultant – End-to-End Business Processes", "exam 02/2027"),
             (True, "BSI", "", "IT-Grundschutz-Praktiker", "passed 2024"),
         ],
@@ -236,38 +242,45 @@ TEXT = {
         "langs": [("ro", "Romanian", "native"), ("ru", "Russian", "fluent"), ("de", "German", "C1"),
                   ("gb", "English", "advanced")],
         "certs_title": "Certifications: IHK Fachinformatiker für Anwendungsentwicklung, passed 07/2026; SAP Certified "
-                       "Back-End Developer ABAP Cloud (C_ABAPD), exam 02/2027; SAP Certified "
+                       "Backend Developer ABAP Cloud (C_ABAPD), exam 02/2027; SAP Certified "
                        "Implementation Consultant End-to-End Business Processes in SAP (C_IEE2E), exam 02/2027; BSI "
                        "IT-Grundschutz-Praktiker, 2024. Languages: Romanian native, Russian fluent, German C1, "
                        "English advanced.",
     },
     "de": {
-        "status_right": "OFFEN FÜR JOBS · AB 03/2027",
+        "status_right": "OFFEN FÜR NEUE STELLEN · AB 03/2027",
         "hero_lines": [
             [(">> ", "sap"), ("Backend-Entwickler · API-Integration", "text")],
-            [(">> ", "sap"), ("SAP Back-End Developer – ABAP Cloud · RAP, CDS", "text")],
+            [(">> ", "sap"), ("SAP Backend Developer – ABAP Cloud · RAP, CDS", "text")],
             [(">> ", "sap"), ("SAP Implementation Consultant – End-to-End Business Processes", "text")],
         ],
         "hero_codes": ["IHK ✓ 07/2026", "C_ABAPD · 02/2027", "C_IEE2E · 02/2027"],
         "hero_title": "Andrei Sili. Backend-Entwickler für API-Integration, IHK 07/2026; "
-                      "SAP Back-End Developer – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; SAP Implementation "
-                      "Consultant für End-to-End Business Processes, Zertifizierung C_IEE2E 02/2027. Offen für Jobs ab "
-                      "03/2027.",
+                      "SAP Backend Developer – ABAP Cloud (RAP, CDS), Zertifizierung C_ABAPD 02/2027; SAP Implementation "
+                      "Consultant für End-to-End Business Processes, Zertifizierung C_IEE2E 02/2027. Offen für neue "
+                      "Stellen ab 03/2027.",
         "links": {"email": ("E-Mail", "andrei.sili1985@gmail.com"), "linkedin": ("LinkedIn", "in/andrei-sili"),
                   "website": ("Website", "andreisili.com")},
         "stats": {
             "labels": ["Beiträge, 365 Tage", "aktive Tage", "aktuelle Serie", "aktivster Tag"],
-            "subs": ["seit {first}", "der letzten 365", "längste: {longest} T", "{busiest_date}"],
+            "subs": ["seit {first}", "von den letzten 365", "längste: {longest} Tage", "{busiest_date}"],
             "kv": ["öffentl. Repos", "Mitglied seit", "Top-Sprache", "Standort"],
             "based": "Stolberg (Rhld.)",
             "langs": "Top-Sprachen, öffentliche Repos",
             "other": "Andere",
             "sync": "zuletzt aktualisiert",
+            "title": "GitHub-Statistik: {total} Beiträge in den letzten 365 Tagen, {active} aktive Tage, aktuelle "
+                     "Serie {streak} Tage, aktivster Tag {busiest}; Top-Sprache {top}.",
         },
+        "stack_title": "Technologien",
+        "projects_title": "Projekte",
+        "labels": {"MCP servers": "MCP-Server"},
         "ring": {"center": "Beiträge in 365 Tagen", "active": "aktive Tage", "busiest": "aktivster Tag",
-                 "note": "ein Balken pro Tag", "months": "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez".split()},
-        "stack_desc": {"backend": "Python + Java", "sap": "Weiterbildung, 02/2027", "frontend": "TypeScript",
-                       "devops": "ausliefern + testen", "ai": "agentisches Coding"},
+                 "note": "ein Balken pro Tag",
+                 "title": "Beiträge: die letzten 365 Tage als Ring, ein Balken pro Tag; {total} Beiträge, "
+                          "{active} aktive Tage, aktivster Tag {date} mit {count}.", "months": "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez".split()},
+        "stack_desc": {"backend": "Python + Java", "sap": "Weiterbildung, 02/2027", "frontend": "React + Next.js",
+                       "devops": "ausliefern + testen", "ai": "Agentic Coding"},
         "stack_extra": {"sap": ["RAP", "CDS", "OData V4", "SAP BTP", "S/4HANA", "ABAP Unit"],
                         "frontend": ["NiceGUI"],
                         "devops": ["Trivy, gitleaks"],
@@ -283,23 +296,23 @@ TEXT = {
                     ["REST-API für ein Lernmanagementsystem:", "Kurse, Lektionen, Quizze, Abonnements"]),
         },
         "ai": {
-            "human": "Mensch", "human_in": ["gibt das Ziel", "vor"], "human_out": ["gibt an drei", "Toren frei"],
+            "human": "Mensch", "human_in": ["gibt das Ziel", "vor"], "human_out": ["Freigabe an", "drei Gates"],
             "lead": "Lead-Agent", "lead_sub": ["plant, delegiert,", "prüft Übergaben"],
             "roles": "14 Agentenrollen",
             "role_chips": ["Analyse", "Architektur", "Entwicklung", "QA", "Review", "Security", "DevOps", "SRE"],
             "rules": "Regeln im Code",
-            "rule_lines": ["Dateizuständigkeit", "Shell-Richtlinie", "Audit-Log", "Tests erneut"],
+            "rule_lines": ["Dateizuständigkeit", "Shell-Richtlinie", "Audit-Log", "Tests nachgeprüft"],
             "tiles": [("sap-team", ["25 Rollen entlang der", "SAP-Activate-Phasen"]),
                       ("evals", ["Fixtures, Scorecards,", "Benchmark-Läufe"]),
-                      ("llm-im-produkt", ["jobdeck: Structured Outputs,", "Kosten, Injection-Schutz"])],
+                      ("llm-im-produkt", ["jobdeck: Structured Outputs,", "Kostenkontrolle, Injection-Schutz"])],
         },
         "ai_title": "KI-gestützte Softwareentwicklung: Ein Mensch gibt das Ziel vor, ein Lead-Agent plant und "
                     "delegiert an 14 Agentenrollen, Regeln werden im Code durchgesetzt (Dateizuständigkeit, "
-                    "Shell-Richtlinie, Audit-Log, Tests erneut ausgeführt), und der Mensch gibt an drei Toren frei. "
+                    "Shell-Richtlinie, Audit-Log, Tests werden nachgeprüft), und der Mensch erteilt an drei Gates die Freigabe. "
                     "Außerdem ein SAP-Team mit 25 Rollen entlang SAP Activate, Evals und LLMs im Produkt wie jobdeck.",
         "certs": [
             (True, "IHK", "", "Fachinformatiker für Anwendungsentwicklung", "bestanden 07/2026"),
-            (False, "SAP", "C_ABAPD", "Back-End Developer – ABAP Cloud", "Prüfung 02/2027"),
+            (False, "SAP", "C_ABAPD", "Backend Developer – ABAP Cloud", "Prüfung 02/2027"),
             (False, "SAP", "C_IEE2E", "Implementation Consultant – End-to-End Business Processes", "Prüfung 02/2027"),
             (True, "BSI", "", "IT-Grundschutz-Praktiker", "bestanden 2024"),
         ],
@@ -307,7 +320,7 @@ TEXT = {
         "langs": [("ro", "Rumänisch", "Muttersprache"), ("ru", "Russisch", "fließend"), ("de", "Deutsch", "C1"),
                   ("gb", "Englisch", "fortgeschritten")],
         "certs_title": "Zertifikate: IHK Fachinformatiker für Anwendungsentwicklung, bestanden 07/2026; SAP Certified "
-                       "Back-End Developer ABAP Cloud (C_ABAPD), Prüfung 02/2027; SAP Certified "
+                       "Backend Developer ABAP Cloud (C_ABAPD), Prüfung 02/2027; SAP Certified "
                        "Implementation Consultant End-to-End Business Processes in SAP (C_IEE2E), Prüfung 02/2027; BSI "
                        "IT-Grundschutz-Praktiker, 2024. Sprachen: Rumänisch Muttersprache, Russisch fließend, Deutsch "
                        "C1, Englisch fortgeschritten.",
@@ -320,6 +333,10 @@ MONTHS = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()}
 def fmt_date(iso: str, lang: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d.day:02d}.{d.month:02d}.{d.year}" if lang == "de" else f"{d.day} {MONTHS['en'][d.month - 1]} {d.year}"
+
+
+def fmt_pct(v: float, lang: str) -> str:
+    return f"{v:.1f}%" if lang == "en" else f"{v:.1f} %".replace(".", ",")
 
 
 def fmt_num(n: int, lang: str) -> str:
@@ -370,8 +387,9 @@ def stats_panel(tx, lang):
     h = 312
     p = [header("stats", 5, None)]
     tw_, gap, y = (W - 56 - 3 * 12) / 4, 12, 70
-    values = [fmt_num(st["contributions"], lang), str(st["active_days"]), f"{st['current_streak']}d"
-              if lang == "en" else f"{st['current_streak']} T", str(st["busiest_day"]["count"])]
+    streak = st["current_streak"]
+    streak_txt = f"{streak}d" if lang == "en" else f"{streak} Tag" if streak == 1 else f"{streak} Tage"
+    values = [fmt_num(st["contributions"], lang), str(st["active_days"]), streak_txt, str(st["busiest_day"]["count"])]
     subs = [sub.format(first=fmt_date(st["first_day"], lang), longest=st["longest_streak"],
                        busiest_date=fmt_date(st["busiest_day"]["date"], lang)) for sub in s["subs"]]
     colors = [C["sap"], C["backend"], C["devops"], C["ai"]]
@@ -406,11 +424,10 @@ def stats_panel(tx, lang):
         cy = y2 + 66 + (i // 2) * 18
         p.append(f'<rect x="{cx:.1f}" y="{cy - 8}" width="8" height="8" fill="{l["color"]}"/>')
         p.append(t(cx + 14, cy, l["name"], 11.5, C["text"]))
-        p.append(t(cx + bwid / 2 - 16, cy, f'{l["share"]:.1f}%', 11.5, C["dim"], anchor="end"))
-    p.append(t(W - 28, h - 14, f"// {s['sync']} {st['synced']}", 10.5, C["faint"], anchor="end"))
-    title = (f"GitHub stats: {st['contributions']} contributions in the last 365 days, {st['active_days']} active "
-             f"days, current streak {st['current_streak']} days, busiest day {st['busiest_day']['count']}; "
-             f"top language {top}.")
+        p.append(t(cx + bwid / 2 - 16, cy, fmt_pct(l["share"], lang), 11.5, C["dim"], anchor="end"))
+    p.append(t(W - 28, h - 14, f"// {s['sync']} {fmt_date(st['synced'], lang)}", 10.5, C["faint"], anchor="end"))
+    title = s["title"].format(total=fmt_num(st["contributions"], lang), active=st["active_days"], streak=streak,
+                              busiest=st["busiest_day"]["count"], top=top)
     return doc(h, "".join(p), title)
 
 
@@ -488,8 +505,8 @@ def contribution_panel(tx, lang):
                                 ("   " + r["busiest"] + " ", C["dim"], 400),
                                 (f'{fmt_date(busiest["date"], lang)} ({busiest["count"]})', C["devops"], 700),
                                 ("   " + r["note"], C["faint"], 400)], 11.5))
-    title = (f"Contributions: the last 365 days as a ring, one bar per day; {st['contributions']} contributions, "
-             f"{st['active_days']} active days, busiest day {busiest['date']} with {busiest['count']}.")
+    title = r["title"].format(total=fmt_num(st["contributions"], lang), active=st["active_days"],
+                              date=fmt_date(busiest["date"], lang), count=busiest["count"])
     return doc(h, "".join(p), title)
 
 
@@ -524,15 +541,16 @@ def stack_panel(tx):
         y = top + 68
         for slug, label in items:
             p.append(icon(slug, x + 12, y - 12, 15))
-            p.append(t(x + 34, y, label, 11.5, C["text"]))
+            p.append(t(x + 34, y, tx.get("labels", {}).get(label, label), 11.5, C["text"]))
             y += 23
         for label in tx["stack_extra"].get(key, []):
             p.append(f'<rect x="{x + 16:.1f}" y="{y - 8}" width="7" height="7" fill="{color}"/>')
             p.append(t(x + 34, y, label, 11.5, C["text"]))
             y += 23
-    names = "; ".join(f"{folder.rstrip('/')}: " + ", ".join([l for _, l in items] + tx["stack_extra"].get(key, []))
+    names = "; ".join(f"{folder.rstrip('/')}: " + ", ".join([tx.get("labels", {}).get(l, l) for _, l in items]
+                                                            + tx["stack_extra"].get(key, []))
                       for key, folder, items in STACK)
-    return doc(h, "".join(p), "Tech stack. " + names)
+    return doc(h, "".join(p), f"{tx['stack_title']}. " + names)
 
 
 
@@ -559,10 +577,10 @@ def slice_doc(w, h, body, title, grid_x=0):
             f'<rect width="{w}" height="{h}" fill="url(#grid)"/>{body}</svg>\n')
 
 
-def projects_top():
+def projects_top(tx):
     h = PROJ_TOP
     frame = (f'<path d="M0.5 {h}V0.5H{W - 0.5}V{h}" fill="none" stroke="{C["frame"]}"/>')
-    return slice_doc(W, h, frame + header("projects", 2, None), "Projects")
+    return slice_doc(W, h, frame + header("projects", 2, None), tx["projects_title"])
 
 
 def projects_bottom():
@@ -593,7 +611,8 @@ def project_card(key, n, tx):
         cx = x + 18 + i * 40
         p.append(f'<rect x="{cx:.1f}" y="{ch - 46}" width="32" height="32" fill="{C["screen"]}" stroke="{C["line"]}"/>')
         p.append(icon(slug, cx + 7, ch - 39, 18))
-    return slice_doc(HALF, h, "".join(p), f"{name} ({tag}): {' '.join(lines)}", grid_x=(-HALF) % 24 if right else 0)
+    text = "".join(l if l.endswith("-") else l + " " for l in lines).strip()  # keep "Echtzeit-Updates" whole
+    return slice_doc(HALF, h, "".join(p), f"{name} ({tag}): {text}", grid_x=(-HALF) % 24 if right else 0)
 
 
 def ai_panel(tx):
@@ -716,7 +735,7 @@ def main():
             outputs = {
                 "hero": hero(tx),
                 "stack": stack_panel(tx),
-                "projects-top": projects_top(),
+                "projects-top": projects_top(tx),
                 "projects-bottom": projects_bottom(),
                 "ai": ai_panel(tx),
                 "certs": certs_panel(tx),
