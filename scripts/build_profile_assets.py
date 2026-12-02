@@ -14,6 +14,7 @@ Output: assets/<panel>-<lang>-<theme>.svg and assets/link-<name>-<lang>-<theme>.
 from __future__ import annotations
 
 import hashlib
+import functools
 import json
 import math
 from datetime import date, timedelta
@@ -413,6 +414,39 @@ def stats_panel(tx, lang):
     return doc(h, "".join(p), title)
 
 
+RING_SECONDS = 48  # one full turn of the contribution ring
+
+
+@functools.lru_cache(maxsize=None)
+def ellipse_walk(cx, cy, rx, ry, steps=1440):
+    """Points of an ellipse from its top, clockwise, with the share of arc length up to each one."""
+    pts = [(cx + rx * math.sin(2 * math.pi * k / steps), cy - ry * math.cos(2 * math.pi * k / steps))
+           for k in range(steps + 1)]
+    run = [0.0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        run.append(run[-1] + math.hypot(x1 - x0, y1 - y0))
+    return pts, [v / run[-1] for v in run]
+
+
+def orbiting(shape, fraction, cx, cy, rx, ry):
+    """Wrap shape (drawn around 0,0) so it starts at `fraction` of the ellipse and keeps circling.
+
+    animateMotion moves at constant speed along the path, so the start point is taken by arc length.
+    The path is shifted by the start point, which keeps the static position right where SMIL is off.
+    """
+    pts, share = ellipse_walk(cx, cy, rx, ry)
+    k = min(range(len(share)), key=lambda j: abs(share[j] - fraction))
+    x0, y0 = pts[k]
+    path = (f"M{cx - x0:.1f},{cy - ry - y0:.1f} A{rx},{ry} 0 1,1 {cx - x0:.1f},{cy + ry - y0:.1f} "
+            f"A{rx},{ry} 0 1,1 {cx - x0:.1f},{cy - ry - y0:.1f}")
+    begin = f"-{fraction * RING_SECONDS:.2f}s"
+    fade = 0.4 + 0.6 * (1 - abs(2 * fraction - 1))  # back of the ring (top) dim, front bright
+    return (f'<g transform="translate({x0:.1f},{y0:.1f})" opacity="{fade:.2f}">'
+            f'<animateMotion dur="{RING_SECONDS}s" begin="{begin}" repeatCount="indefinite" path="{path}"/>'
+            f'<animate attributeName="opacity" values="0.4;1;0.4" keyTimes="0;0.5;1" dur="{RING_SECONDS}s" '
+            f'begin="{begin}" repeatCount="indefinite"/>{shape}</g>')
+
+
 def contribution_panel(tx, lang):
     """The year as a tilted ring: one bar per day, height by contributions, back half behind the total."""
     st, r = STATS, tx["ring"]
@@ -426,40 +460,29 @@ def contribution_panel(tx, lang):
     p = [header("contribution", 6, None)]
     cx, cy, rx, ry = W / 2, 206.0, 300.0, 92.0
     n = len(days)
-    items = []
-    for i, c in enumerate(days):
-        a = 2 * math.pi * i / n - math.pi / 2
-        items.append((math.sin(a), cx + rx * math.cos(a), cy + ry * math.sin(a), c))
     p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx + 18}" ry="{ry + 8}" fill="none" stroke="{C["line"]}"/>')
     p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{C["frame"]}" stroke-dasharray="2 4"/>')
-
-    def bars(group):
-        out = []
-        for depth, x, y, c in sorted(group):
-            fade = 0.45 + 0.55 * (depth + 1) / 2
-            if c == 0:
-                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1" fill="{C["empty"]}" opacity="{fade:.2f}"/>')
-                continue
-            hgt = 6 + 86 * math.sqrt(c / peak)
-            color = greens[sum(c > v for v in q)]
-            out.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y - hgt:.1f}" stroke="{color}" '
-                       f'stroke-width="2.2" opacity="{fade:.2f}"/>')
-            out.append(f'<circle cx="{x:.1f}" cy="{y - hgt:.1f}" r="1.6" fill="{greens[3]}" opacity="{fade:.2f}"/>')
-        return out
-
-    p += bars([it for it in items if it[0] <= 0])
+    # Bars and month labels ride around the ellipse (SMIL animateMotion, which also runs in README
+    # images). Each element starts at its own day, sits there for viewers without animation, and
+    # fades towards the back of the ring.
+    for i, c in enumerate(days):
+        if c == 0:
+            continue
+        hgt = 6 + 86 * math.sqrt(c / peak)
+        color = greens[sum(c > v for v in q)]
+        shape = (f'<line x1="0" y1="0" x2="0" y2="{-hgt:.1f}" stroke="{color}" stroke-width="2.2"/>'
+                 f'<circle cx="0" cy="{-hgt:.1f}" r="1.6" fill="{greens[3]}"/>')
+        p.append(orbiting(shape, i / n, cx, cy, rx, ry))
     p.append(t(cx, cy - 4, fmt_num(st["contributions"], lang), 34, greens[3], 700, anchor="middle",
                extra=glow()))
     p.append(t(cx, cy + 18, r["center"], 11, C["dim"], anchor="middle"))
-    p += bars([it for it in items if it[0] > 0])
     seen = set()
     for i in range(n):
         d = first + timedelta(days=i)
         if d.day == 1 and d.month not in seen:
             seen.add(d.month)
-            a = 2 * math.pi * i / n - math.pi / 2
-            p.append(t(cx + (rx + 36) * math.cos(a), cy + (ry + 20) * math.sin(a) + 4, r["months"][d.month - 1], 10,
-                       C["dim"], anchor="middle"))
+            label = t(0, 4, r["months"][d.month - 1], 10, C["dim"], anchor="middle")
+            p.append(orbiting(label, i / n, cx, cy, rx + 36, ry + 20))
     busiest = st["busiest_day"]
     p.append(spans(28, h - 16, [(r["active"] + " ", C["dim"], 400), (str(st["active_days"]), C["sap"], 700),
                                 ("   " + r["busiest"] + " ", C["dim"], 400),
