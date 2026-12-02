@@ -92,6 +92,14 @@ class Handler(SimpleHTTPRequestHandler):
             if msg:
                 print(msg, flush=True)
             return self._send(version(), "text/plain")
+        if url.path in ("/README.md", "/README.de.md"):  # the README's language links
+            ref = parse_qs(urlparse(self.headers.get("Referer", "")).query)
+            theme = ref.get("theme", ["dark"])[0]
+            lang = "de" if url.path.endswith(".de.md") else "en"
+            self.send_response(302)
+            self.send_header("Location", f"/?lang={lang}&theme={theme}")
+            self.end_headers()
+            return None
         if url.path in ("/", "/index.html"):
             q = parse_qs(url.query)
             lang = q.get("lang", ["en"])[0]
