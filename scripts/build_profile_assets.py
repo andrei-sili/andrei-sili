@@ -157,7 +157,7 @@ def dot_matrix(text, x, y, cell):
         glyph = GLYPHS[text[i]]
         for r in range(7):
             lit = c < 5 and glyph[r][c] == "#"
-            roll = int(hashlib.sha1(f"{col}:{r}".encode()).hexdigest()[:2], 16) % 10
+            roll = int(hashlib.sha1(f"{col}:{r}".encode(), usedforsecurity=False).hexdigest()[:2], 16) % 10
             act = C["activity"]
             if C["dark"]:  # mixed greens and a few faint "quiet days" around the letters
                 color = (act[2] if roll < 2 else act[3] if roll < 6 else act[4]) if lit else (act[1] if roll == 0 else act[0])

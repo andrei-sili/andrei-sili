@@ -58,14 +58,14 @@ def rebuild_if_needed() -> str:
 
 
 def version() -> str:
-    h = hashlib.sha1()
+    h = hashlib.sha1(usedforsecurity=False)
     for path in sorted([*ROOT.glob("README*.md"), *(ROOT / "assets").glob("*.svg")]):
         h.update(f"{path.name}:{path.stat().st_mtime_ns}".encode())
     return h.hexdigest()[:12]
 
 
 def render(markdown: str) -> str:
-    key = hashlib.sha1(markdown.encode()).hexdigest()
+    key = hashlib.sha1(markdown.encode(), usedforsecurity=False).hexdigest()
     if key not in _state["cache"]:
         payload = json.dumps({"text": markdown, "mode": "gfm", "context": "andrei-sili/andrei-sili"})
         res = subprocess.run(["gh", "api", "/markdown", "--input", "-"], input=payload,
